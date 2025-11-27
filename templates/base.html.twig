@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Association Terre Afrique{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #2d7b61;
+            --bg-dark: #23614f;
+            --sand: #cbb26a;
+            --sand-dark: #b0944d;
+            --accent: #b7b442;
+            --text-primary: #f7f1de;
+            --text-strong: #cfa760;
+            --ink: #153b33;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Trebuchet MS", "Gill Sans MT", "Century Gothic", sans-serif;
+            background: radial-gradient(circle at 10% 10%, #37886b 0, #2d7b61 40%, #23614f 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 28px 80px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-img {
+            width: 110px;
+            height: 132px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+            background: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        nav a {
+            font-weight: 600;
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.2s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta {
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.9);
+            background:
+                radial-gradient(ellipse farthest-corner at right bottom, #fedb37 0%, #fdb931 8%, #9f7928 30%, #8a6e2f 40%, transparent 80%),
+                radial-gradient(ellipse farthest-corner at left top, #ffffff 0%, #ffffac 8%, #d1b464 25%, #5d4a1f 62.5%, #5d4a1f 100%);
+            border-top: 2px solid orange;
+            border-left: 2px solid rgb(255, 214, 153);
+            border-bottom: 2px solid rgb(179, 107, 0);
+            border-right: 2px solid rgb(102, 61, 0);
+            box-shadow: 5px 5px 8px #aaa;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+
+        .cta:hover {
+            border-bottom: 2px solid orange;
+            border-right: 2px solid rgb(255, 214, 153);
+            border-top: 2px solid rgb(179, 107, 0);
+            border-left: 2px solid rgb(102, 61, 0);
+            box-shadow: 2px 2px 8px #aaa;
+            transform: translateY(-1px);
+        }
+
+        .cta::after {
+            content: "";
+            position: absolute;
+            top: -120%;
+            right: -180%;
+            width: 80%;
+            height: 260%;
+            opacity: 0;
+            transform: rotate(28deg);
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 255, 255, 0.6) 55%,
+                rgba(255, 255, 255, 0.05) 100%
+            );
+            animation: shine 2.2s linear infinite;
+        }
+
+        @keyframes shine {
+            0%   { opacity: 0; right: -150%; }
+            30%  { opacity: 0.9; }
+            60%  { opacity: 0.9; }
+            100% { opacity: 0; right: 140%; }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4vw, 46px);
+            margin: 0 0 8px;
+            color: var(--sand);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            max-width: 780px;
+            margin: 0 auto;
+            font-size: 20px;
+            font-weight: 700;
+            color: #f8f4e3;
+        }
+
+        .section {
+            margin: 40px 0;
+        }
+
+        .card {
+            background: var(--sand);
+            color: #2d281c;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .card h3, .card h2 {
+            margin-top: 0;
+            color: #725516;
+        }
+
+        .cta-link {
+            position: relative;
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 18px;
+            border-radius: 18px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            background:
+                radial-gradient(ellipse farthest-corner at right bottom, #fedb37 0%, #fdb931 8%, #9f7928 30%, #8a6e2f 40%, transparent 80%),
+                radial-gradient(ellipse farthest-corner at left top, #ffffff 0%, #ffffac 8%, #d1b464 25%, #5d4a1f 62.5%, #5d4a1f 100%);
+            border-top: 2px solid orange;
+            border-left: 2px solid rgb(255, 214, 153);
+            border-bottom: 2px solid rgb(179, 107, 0);
+            border-right: 2px solid rgb(102, 61, 0);
+            box-shadow: 5px 5px 8px #aaa;
+            text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .cta-link:hover {
+            border-bottom: 2px solid orange;
+            border-right: 2px solid rgb(255, 214, 153);
+            border-top: 2px solid rgb(179, 107, 0);
+            border-left: 2px solid rgb(102, 61, 0);
+            box-shadow: 2px 2px 8px #aaa;
+            transform: translateY(-1px);
+        }
+
+        .cta-link::after {
+            content: "";
+            position: absolute;
+            top: -120%;
+            right: -180%;
+            width: 85%;
+            height: 260%;
+            opacity: 0;
+            transform: rotate(28deg);
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.8) 55%,
+                rgba(255, 255, 255, 0.08) 100%
+            );
+            animation: shine 1.6s linear infinite;
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .media {
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+            min-height: 220px;
+        }
+
+        footer {
+            margin-top: 48px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 720px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .page {
+                padding: 20px 16px 60px;
+            }
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+    <div class="page">
+        <header>
+            <div class="brand">
+                <img src="/logo-terre-afrique.svg.png" alt="Logo Terre Afrique" class="logo-img">
+            </div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#events">Evenement</a>
+                <a href="#engagement">Engagement</a>
+                <a href="#contacts">Contacts</a>
+                <a class="cta" href="#adherent">Contact</a>
+            </nav>
+        </header>
+
+        {% block body %}{% endblock %}
+
+        <footer id="contacts">
+            reserver tout droit TerreAfrique.org
+        </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-f8BoOclQo/L49cWj/cJkmOg3Y83NueM5GCHy+6ZTiKSz2W2raMfcE5bpqQvuSCqlwXhvq13I6HR+cUg37VwTWQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>
